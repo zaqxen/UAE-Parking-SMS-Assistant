@@ -1516,7 +1516,8 @@
             title: "Ajman public parking may be free now",
             reason: isFriday ? "The commonly published default schedule treats Friday as free." : middayFree ? "The commonly published default schedule has a free break from 1:00 PM to 5:00 PM." : "The commonly published default schedule is free overnight from 10:00 PM to 8:00 AM.",
             hours: "Sat–Thu, 8:00 AM–1:00 PM and 5:00 PM–10:00 PM",
-            cost: isFree ? "AED 0 during the default free period" : "AED 2.38 for the one-hour SMS reservation"
+            cost: "AED 2.38 for the one-hour SMS reservation",
+            freePeriodBookingNote: "If you send an SMS reservation during a free period, the booked hour starts when the free period ends."
           };
         }
 
@@ -1568,7 +1569,9 @@
 
         if (schedule && schedule.isFree) {
           $("freeParkingTitle").textContent = schedule.title;
-          $("freeParkingText").textContent = schedule.reason;
+          $("freeParkingText").textContent = schedule.freePeriodBookingNote
+            ? `${schedule.reason} ${schedule.freePeriodBookingNote}`
+            : schedule.reason;
           $("freeParkingNotice").classList.remove("hidden");
         } else {
           $("freeParkingNotice").classList.add("hidden");
